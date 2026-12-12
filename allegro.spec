@@ -34,10 +34,10 @@ BuildRequires:	pkgconfig(xext)
 BuildRequires:	pkgconfig(xpm)
 BuildRequires:	pkgconfig(xxf86vm)
 BuildRequires:	pkgconfig(xxf86dga)
-%ifarch %ix86
-BuildRequires:	svgalib-devel
 BuildRequires:	make
 BuildRequires:	python
+%ifarch %ix86
+BuildRequires:	svgalib-devel
 %endif
 
 %description

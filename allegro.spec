@@ -36,6 +36,8 @@ BuildRequires:	pkgconfig(xxf86vm)
 BuildRequires:	pkgconfig(xxf86dga)
 %ifarch %ix86
 BuildRequires:	svgalib-devel
+BuildRequires:	make
+BuildRequires:	python
 %endif
 
 %description
@@ -72,8 +74,8 @@ sound through JACK (Jack Audio Connection Kit).
 %prep
 %autosetup -p1
 
-iconv -f iso-8859-1 -t utf-8 docs/src/allegro._tx > docs/src/allegro._tx.tmp
-mv docs/src/allegro._tx.tmp docs/src/allegro._tx
+# The build chroot iconv has no ISO-8859-1.
+python -c 'import pathlib; p=pathlib.Path("docs/src/allegro._tx"); p.write_bytes(p.read_bytes().decode("latin-1").encode("utf-8"))'
 
 %build
 %define _disable_ld_no_undefined 1

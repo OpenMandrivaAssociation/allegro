@@ -1,0 +1,28 @@
+--- allegro-4.4.3.1/addons/allegrogl/CMakeLists.txt	2019-03-04 02:30:11.000000000 +0100
++++ allegro-4.4.3.1/addons/allegrogl/CMakeLists.txt	2026-12-13 01:07:16.809030276 +0100
+@@ -26,7 +26,8 @@
+ endif()
+ 
+ if(ALLEGRO_WITH_XWINDOWS)
+-    set(CMAKE_REQUIRED_LIBRARIES ${OPENGL_gl_LIBRARY})
++    # GLVND leaves OPENGL_gl_LIBRARY empty. glXGetProcAddress is in libGLX.
++    set(CMAKE_REQUIRED_LIBRARIES ${OPENGL_gl_LIBRARY} ${OPENGL_opengl_LIBRARY} ${OPENGL_glx_LIBRARY})
+     check_function_exists(glXGetProcAddress GLXGETPROCADDRESS_FOUND)
+     if(NOT GLXGETPROCADDRESS_FOUND)
+         check_function_exists(glXGetProcAddressARB GLXGETPROCADDRESSARB_FOUND)
+@@ -146,11 +147,15 @@
+ target_link_libraries(allegrogl
+     allegro
+     ${OPENGL_gl_LIBRARY}
++    ${OPENGL_opengl_LIBRARY}
++    ${OPENGL_glx_LIBRARY}
+     ${OPENGL_glu_LIBRARY}
+     )
+ 
+ sanitize_cmake_link_flags(static_link_with
+     ${OPENGL_gl_LIBRARY}
++    ${OPENGL_opengl_LIBRARY}
++    ${OPENGL_glx_LIBRARY}
+     ${OPENGL_glu_LIBRARY}
+     )
+ set_target_properties(allegrogl

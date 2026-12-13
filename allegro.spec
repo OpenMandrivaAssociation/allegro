@@ -19,6 +19,8 @@ Patch0:		allegro-4.4.2-doc-install.patch
 # build seems to fail when username is build, workaround it
 Patch1:		allegro-4.4.2-userbuild.patch
 Patch2:		allegro-4.2.2-gcc43.patch
+# GLVND leaves the legacy libGL empty. glXGetProcAddress is in libGLX.
+Patch3:		allegro-4.4.3.1-glvnd.patch
 
 BuildRequires:	cmake
 BuildRequires:	texinfo
